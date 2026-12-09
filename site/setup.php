@@ -551,8 +551,7 @@ foreach ( array( $home_id, $services_id, $gallery_id, $book_id, $contact_id ) as
 set_theme_mod(
 	'nav_menu_locations',
 	array(
-		'menu-1' => $menu_id,
-		'menu-2' => $menu_id,
+		'menu-1' => $menu_id, // Header only: a footer menu would just repeat it.
 	)
 );
 
@@ -573,8 +572,11 @@ html{scroll-padding-top:96px}
 .site-navigation ul.menu li.current-menu-item>a{color:#d9a54a}
 .site-navigation-toggle-holder .site-navigation-toggle{color:#fff;background:transparent;border-color:#6b5048}
 .site-navigation-dropdown ul.menu li a{background:#2b1a14;color:#fff}
-.site-footer{background:#1c110d;color:#e9d6d0;padding:28px 16px}
-.site-footer a{color:#e9d6d0}
+.site-footer{background:#1c110d;color:#cdb3ab;padding:18px 16px;font-size:14px}
+.site-footer .site-branding{display:none}
+.site-footer .footer-inner{justify-content:center;text-align:center}
+.site-footer .copyright p{margin:0}
+.site-footer .copyright p::before{content:"\00A9  Amara Beauty Lounge. "}
 .amara-hero-art{display:block;width:100%;height:auto;max-width:460px;margin:0 auto}
 .amara-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .amara-tile{margin:0}
