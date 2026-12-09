@@ -1,0 +1,11 @@
+# Render Blueprint: one free web service built from the Dockerfile.
+services:
+  - type: web
+    name: amara-beauty-lounge
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /wp-json/
+    envVars:
+      - key: ADMIN_PASSWORD
+        generateValue: true

@@ -1,0 +1,61 @@
+name: Docker image
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the image
+        run: docker build -t amara .
+
+      - name: Start the container
+        run: |
+          docker run -d --name amara -p 8080:8080 -e PORT=8080 -e SITE_URL=http://localhost:8080 -e ADMIN_PASSWORD=ci-only-password amara
+          for i in $(seq 1 60); do
+            curl -sf -o /dev/null http://localhost:8080/wp-json/ && break
+            sleep 2
+          done
+          docker logs amara | tail -20
+
+      - name: Check the pages
+        run: |
+          for p in / /services-prices/ /gallery/ /book/ /contact/; do
+            code=$(curl -s -o page.html -w '%{http_code}' "http://localhost:8080$p")
+            echo "$p -> $code"
+            test "$code" = 200
+          done
+          curl -s http://localhost:8080/ | grep -q 'Amara Beauty Lounge'
+          curl -s http://localhost:8080/services-prices/ | grep -q 'Silk press'
+          test "$(curl -s http://localhost:8080/gallery/ | grep -o 'wp-content/uploads/[^" ]*knotless-braids[^" ]*' | head -1)" != ""
+          ! curl -s http://localhost:8080/ | grep -q 'amara.local'
+
+      - name: Check availability and a booking
+        run: |
+          DATE=$(date -d '+7 days' +%F)
+          while [ "$(date -d "$DATE" +%u)" = 1 ]; do DATE=$(date -d "$DATE +1 day" +%F); done
+          curl -s -c jar.txt -o book.html http://localhost:8080/book/
+          SID=$(grep -o '<option value="[0-9]*"' book.html | head -1 | grep -o '[0-9]*')
+          echo "service $SID on $DATE"
+          curl -s "http://localhost:8080/wp-json/amara/v1/availability?service_id=$SID&date=$DATE" | tee slots.json
+          START=$(grep -o '"start":"[0-9:]*"' slots.json | head -1 | cut -d'"' -f4)
+          test -n "$START"
+          NONCE=$(grep -o '"nonce":"[a-z0-9]*"' book.html | head -1 | cut -d'"' -f4)
+          test -n "$NONCE"
+          BODY="{\"service_id\":$SID,\"date\":\"$DATE\",\"start_time\":\"$START\",\"customer_name\":\"CI Test\",\"phone\":\"08031112222\",\"email\":\"ci@example.com\"}"
+          A=$(curl -s -b jar.txt -o a.json -w '%{http_code}' -H "X-WP-Nonce: $NONCE" -H 'Content-Type: application/json' -d "$BODY" http://localhost:8080/wp-json/amara/v1/bookings)
+          B=$(curl -s -b jar.txt -o b.json -w '%{http_code}' -H "X-WP-Nonce: $NONCE" -H 'Content-Type: application/json' -d "$BODY" http://localhost:8080/wp-json/amara/v1/bookings)
+          echo "first booking: $A $(cat a.json | head -c 200)"
+          echo "same slot again: $B $(cat b.json | head -c 200)"
+          test "$A" = 201
+          test "$B" = 409
+
+      - name: Show logs on failure
+        if: failure()
+        run: docker logs amara | tail -80

@@ -1,0 +1,9 @@
+.git
+.github
+.claude
+docs
+vercel
+site/blueprint.json
+site/playground-url.txt
+site/index.html
+node_modules
