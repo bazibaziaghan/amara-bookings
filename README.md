@@ -4,7 +4,9 @@ A booking website for **Amara Beauty Lounge**, a hair, makeup and nails salon in
 
 It is built on **WordPress + Elementor (free)** with the lightweight **Hello Elementor** theme. All booking logic lives in a custom plugin, `amara-bookings`, written from scratch in PHP. No third-party booking plugins are used.
 
-**▶ Live demo:** [Open in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/bazibaziaghan/amara-bookings/main/site/blueprint.json)
+**▶ Live site:** https://amara-beauty-lounge.onrender.com (free Render instance: the first visit after it has been idle takes about a minute)
+
+**▶ Try it as admin:** [Open in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/bazibaziaghan/amara-bookings/main/site/blueprint.json)
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/bazibaziaghan/amara-bookings)
 WordPress Playground runs the real PHP site in your browser. It takes about 30 seconds to start, you are signed in as admin, and each visit starts from a fresh copy.
