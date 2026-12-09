@@ -41,7 +41,7 @@ jobs:
           DATE=$(date -d '+7 days' +%F)
           while [ "$(date -d "$DATE" +%u)" = 1 ]; do DATE=$(date -d "$DATE +1 day" +%F); done
           curl -s -c jar.txt -o book.html http://localhost:8080/book/
-          SID=$(grep -o '<option value="[0-9]*"' book.html | head -1 | grep -o '[0-9]*')
+          SID=$(grep -o '<option value="[0-9][0-9]*"' book.html | head -1 | grep -o '[0-9][0-9]*')
           echo "service $SID on $DATE"
           curl -s "http://localhost:8080/wp-json/amara/v1/availability?service_id=$SID&date=$DATE" | tee slots.json
           START=$(grep -o '"start":"[0-9:]*"' slots.json | head -1 | cut -d'"' -f4)
