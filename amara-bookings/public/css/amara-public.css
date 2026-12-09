@@ -1,0 +1,261 @@
+/* Amara Bookings – front-end styles. Mobile first: base rules are for phones,
+   min-width media queries add space on larger screens. */
+
+:root {
+	--amara-ink: #2b1a14;
+	--amara-ink-soft: #6b5048;
+	--amara-blush: #f7dcd6;
+	--amara-blush-deep: #e9b7ad;
+	--amara-gold: #b9832b;
+	--amara-paper: #fffaf8;
+	--amara-line: #ead8d2;
+	--amara-whatsapp: #1f8f4e;
+	--amara-radius: 14px;
+}
+
+.amara-booking,
+.amara-menu,
+.amara-card,
+.amara-hours {
+	font-family: "DM Sans", system-ui, sans-serif;
+	color: var(--amara-ink);
+}
+
+/* Buttons ---------------------------------------------------------------- */
+.amara-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 48px;
+	padding: 12px 24px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--amara-ink);
+	color: #fff !important;
+	font: 600 16px/1.2 "DM Sans", system-ui, sans-serif;
+	text-decoration: none !important;
+	cursor: pointer;
+	transition: transform .15s ease, background-color .15s ease;
+}
+.amara-btn:hover { background: #4a2e24; transform: translateY(-1px); }
+.amara-btn:focus-visible { outline: 3px solid var(--amara-gold); outline-offset: 3px; }
+.amara-btn:disabled { opacity: .6; cursor: wait; transform: none; }
+.amara-btn--block { width: 100%; }
+.amara-btn--small { min-height: 40px; padding: 8px 18px; font-size: 15px; }
+.amara-btn--whatsapp { background: var(--amara-whatsapp); }
+.amara-btn--whatsapp:hover { background: #17733e; }
+
+.screen-reader-text {
+	position: absolute !important;
+	width: 1px; height: 1px;
+	overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px);
+	white-space: nowrap;
+}
+
+/* Booking form ----------------------------------------------------------- */
+.amara-booking {
+	max-width: 640px;
+	margin: 0 auto;
+	padding: 20px;
+	background: var(--amara-paper);
+	border: 1px solid var(--amara-line);
+	border-radius: 20px;
+	box-shadow: 0 18px 40px -28px rgba(43, 26, 20, .45);
+}
+.amara-step {
+	margin: 0 0 22px;
+	padding: 0;
+	border: 0;
+}
+.amara-step legend {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 10px;
+	font: 600 18px/1.3 "Playfair Display", Georgia, serif;
+}
+.amara-step__num {
+	display: inline-grid;
+	place-items: center;
+	width: 28px; height: 28px;
+	border-radius: 50%;
+	background: var(--amara-blush);
+	font: 700 14px/1 "DM Sans", system-ui, sans-serif;
+}
+.amara-booking select,
+.amara-booking input[type="date"],
+.amara-booking input[type="text"],
+.amara-booking input[type="tel"],
+.amara-booking input[type="email"],
+.amara-booking textarea {
+	width: 100%;
+	min-height: 48px;
+	padding: 10px 14px;
+	border: 1px solid var(--amara-line);
+	border-radius: 10px;
+	background: #fff;
+	color: var(--amara-ink);
+	font: 16px/1.4 "DM Sans", system-ui, sans-serif; /* 16px stops iOS zooming in */
+}
+.amara-booking select:focus,
+.amara-booking input:focus,
+.amara-booking textarea:focus {
+	outline: 3px solid var(--amara-blush-deep);
+	border-color: var(--amara-ink-soft);
+}
+.amara-field { margin: 0 0 14px; }
+.amara-field label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 15px; }
+.amara-hint { margin: 0; color: var(--amara-ink-soft); font-size: 15px; }
+.amara-hp { position: absolute; left: -9999px; }
+
+.amara-slots__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 8px;
+}
+.amara-slot { position: relative; margin: 0; }
+.amara-slot input { position: absolute; opacity: 0; inset: 0; }
+.amara-slot span {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	border: 1px solid var(--amara-line);
+	border-radius: 10px;
+	background: #fff;
+	font-weight: 600;
+	font-size: 15px;
+	white-space: nowrap;
+	cursor: pointer;
+}
+.amara-slot input:checked + span { background: var(--amara-ink); border-color: var(--amara-ink); color: #fff; }
+.amara-slot input:focus-visible + span { outline: 3px solid var(--amara-gold); outline-offset: 2px; }
+
+.amara-error {
+	margin: 0 0 14px;
+	padding: 12px 14px;
+	border-radius: 10px;
+	background: #fde8e6;
+	color: #8a1f12;
+	font-weight: 600;
+}
+
+.amara-confirmation { text-align: left; }
+.amara-confirmation:focus { outline: none; }
+.amara-confirmation__badge {
+	display: inline-block;
+	margin: 0 0 8px;
+	padding: 4px 12px;
+	border-radius: 999px;
+	background: var(--amara-blush);
+	font-size: 14px;
+	font-weight: 700;
+}
+.amara-confirmation__title { margin: 0 0 16px; font: 600 30px/1.1 "Playfair Display", Georgia, serif; }
+.amara-summary {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 8px 16px;
+	margin: 0 0 20px;
+}
+.amara-summary dt { color: var(--amara-ink-soft); }
+.amara-summary dd { margin: 0; font-weight: 600; }
+.amara-confirmation .amara-hint { margin-top: 12px; }
+
+@media (min-width: 600px) {
+	.amara-booking { padding: 32px; }
+	.amara-slots__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Services menu ---------------------------------------------------------- */
+.amara-menu { display: grid; gap: 28px; }
+.amara-menu__heading {
+	margin: 0 0 8px;
+	padding-bottom: 10px;
+	border-bottom: 2px solid var(--amara-ink);
+	font: 600 30px/1.1 "Playfair Display", Georgia, serif;
+	color: var(--amara-ink);
+}
+.amara-menu__list { margin: 0; padding: 0; list-style: none; }
+.amara-menu__item {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+	padding: 16px 0;
+	border-bottom: 1px solid var(--amara-line);
+}
+.amara-menu__name { margin: 0; font: 600 18px/1.3 "DM Sans", system-ui, sans-serif; color: var(--amara-ink); }
+.amara-menu__desc { margin: 4px 0 0; color: var(--amara-ink-soft); font-size: 15px; }
+.amara-menu__duration { margin: 4px 0 0; color: var(--amara-ink-soft); font-size: 14px; }
+.amara-menu__side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: none; }
+.amara-menu__price { font-weight: 700; font-size: 18px; white-space: nowrap; }
+@media (min-width: 900px) {
+	/* Each category spans (services + 1) rows of the outer grid and shares
+	   them through subgrid, so row N is the same height in every column and
+	   the divider lines run straight across. */
+	.amara-menu { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; row-gap: 0; }
+	.amara-menu__group { display: grid; grid-row: span var(--amara-rows, 6); grid-template-rows: subgrid; }
+	.amara-menu__list { display: contents; }
+	.amara-menu__item { align-items: flex-start; }
+}
+
+/* Opening hours ---------------------------------------------------------- */
+.amara-hours { width: 100%; border-collapse: collapse; font-size: 16px; }
+.amara-hours th,
+.amara-hours td { padding: 10px 0; border: 0; border-bottom: 1px solid var(--amara-line); background: none; }
+.amara-hours th { text-align: left; font-weight: 500; }
+.amara-hours td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.amara-hours tr.is-today th,
+.amara-hours tr.is-today td { font-weight: 700; }
+.amara-hours tr.is-today th::after { content: " · today"; color: var(--amara-gold); font-weight: 600; }
+
+/* Elementor "Book Now Card" --------------------------------------------- */
+/* Stretch the widget (and its wrapper, if Elementor prints one) to the full
+   column height, so cards side by side are always the same size. */
+.elementor-widget-amara_book_now_card {
+	flex-grow: 1;
+	display: flex;
+	flex-direction: column;
+}
+.elementor-widget-amara_book_now_card > .elementor-widget-container {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+}
+.amara-card {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	height: 100%;
+	overflow: hidden;
+	border-radius: 20px;
+	background: #fff;
+	border: 1px solid var(--amara-line);
+	box-shadow: 0 18px 40px -30px rgba(43, 26, 20, .5);
+}
+.amara-card__media { aspect-ratio: 4 / 3; background: var(--amara-blush); overflow: hidden; }
+.amara-card__media img,
+.amara-card__media svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+.amara-card__body { display: flex; flex-direction: column; gap: 10px; flex: 1; padding: 20px; }
+.amara-card__category { margin: 0; color: var(--amara-gold); font-size: 14px; font-weight: 700; }
+.amara-card__title { margin: 0; font: 600 24px/1.15 "Playfair Display", Georgia, serif; color: var(--amara-ink); }
+.amara-card__excerpt { margin: 0; color: var(--amara-ink-soft); font-size: 15px; }
+.amara-card__meta {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	margin-top: auto;
+	padding-top: 12px;
+	border-top: 1px solid var(--amara-line);
+}
+.amara-card__duration { color: var(--amara-ink-soft); font-size: 15px; }
+.amara-card__price { font-weight: 700; font-size: 20px; white-space: nowrap; }
+.amara-card__notice { padding: 16px; border: 1px dashed var(--amara-ink-soft); border-radius: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+	.amara-btn { transition: none; }
+	.amara-btn:hover { transform: none; }
+}

@@ -1,0 +1,11 @@
+# Generated locally, not needed in the repo
+site/playground-url.txt
+site/index.html
+
+# Editor / tool folders
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+node_modules/
