@@ -5,11 +5,11 @@
 
 FROM php:8.3-apache
 
-# PHP extensions WordPress needs for images (gd, exif) and speed (opcache).
+# PHP extensions WordPress needs: images (gd, exif), zip files (zip) and speed (opcache).
 RUN apt-get update \
- && apt-get install -y --no-install-recommends libjpeg62-turbo-dev libpng-dev libwebp-dev libfreetype6-dev unzip less \
+ && apt-get install -y --no-install-recommends libjpeg62-turbo-dev libpng-dev libwebp-dev libfreetype6-dev libzip-dev unzip less \
  && docker-php-ext-configure gd --with-jpeg --with-webp --with-freetype \
- && docker-php-ext-install -j"$(nproc)" gd exif opcache \
+ && docker-php-ext-install -j"$(nproc)" gd exif opcache zip \
  && a2enmod rewrite headers expires \
  && rm -rf /var/lib/apt/lists/*
 
