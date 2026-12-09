@@ -4,7 +4,9 @@ A booking website for **Amara Beauty Lounge**, a hair, makeup and nails salon in
 
 It is built on **WordPress + Elementor (free)** with the lightweight **Hello Elementor** theme. All booking logic lives in a custom plugin, `amara-bookings`, written from scratch in PHP. No third-party booking plugins are used.
 
-**▶ Live demo:** https://amara-beauty-preview.vercel.app/ (or [open directly in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/bazibaziaghan/amara-bookings/main/site/blueprint.json))
+**▶ Live demo:** [Open in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/bazibaziaghan/amara-bookings/main/site/blueprint.json)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/bazibaziaghan/amara-bookings)
 WordPress Playground runs the real PHP site in your browser. It takes about 30 seconds to start, you are signed in as admin, and each visit starts from a fresh copy.
 
 ---
@@ -131,7 +133,9 @@ site/
 ├── build-blueprint.mjs     packs the plugin + setup.php into a Playground blueprint
 ├── blueprint.json          generated; the live demo loads this
 └── serve.mjs               tiny local launcher used for testing
-vercel/index.html           the Vercel page: loads the Playground site full-screen
+Dockerfile                  Apache + PHP 8.3 + WordPress image (used by Render)
+render.yaml                 Render Blueprint: one free Docker web service
+deploy/                     start script, .htaccess and php.ini for the image
 docs/
 ├── INTERVIEW-QUESTIONS.md  likely interview questions with answer notes
 └── screenshots/
@@ -161,6 +165,21 @@ docs/
 **Email:** LocalWP catches outgoing email. Open **Tools → Mailpit** in LocalWP to see the salon and customer emails.
 
 **Rebuilding the live demo:** run `node site/build-blueprint.mjs`, then commit `site/blueprint.json`.
+
+---
+
+## Hosting it on a real PHP server (Render)
+
+The repo includes a `Dockerfile` that runs the site the way WordPress normally runs: Apache + PHP 8.3 serving WordPress. The database is SQLite (WordPress's official [SQLite integration](https://wordpress.org/plugins/sqlite-database-integration/)), so no separate MySQL server is needed.
+
+- **When the image is built,** it installs WordPress, Hello Elementor, Elementor and `amara-bookings`, then runs `site/setup.php`. That builds the pages, services, gallery photos and sample bookings.
+- **When the container starts,** `deploy/start.sh` puts in the public web address and sets the admin password from the `ADMIN_PASSWORD` environment variable.
+- **Every push is tested** by `.github/workflows/docker.yml` on GitHub Actions. It builds the image, loads every page, books a slot (expects `201`), then books the same slot again (expects `409`).
+
+**To deploy:** click **Deploy to Render** above, sign in with GitHub and click **Apply**. Render reads `render.yaml` and creates a free web service.
+- The admin password is generated for you. Find it under the service's **Environment** tab, then sign in at `/wp-admin` as `admin`.
+- On the free plan the site sleeps after 15 minutes without visitors; the next visit takes about a minute to wake it.
+- Each restart or deploy starts again from the built-in demo data. For a real salon, use a paid instance with a persistent disk, or MySQL.
 
 ---
 
