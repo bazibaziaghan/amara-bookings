@@ -573,7 +573,7 @@ html{scroll-padding-top:96px}
 .site-navigation-toggle-holder .site-navigation-toggle{color:#fff;background:transparent;border-color:#6b5048}
 .site-navigation-dropdown ul.menu li a{background:#2b1a14;color:#fff}
 .site-footer{background:#1c110d;color:#cdb3ab;padding:18px 16px;font-size:14px}
-.site-footer .site-branding{display:none}
+.site-footer .site-branding,.site-footer .site-description{display:none!important}
 .site-footer .footer-inner{justify-content:center;text-align:center}
 .site-footer .copyright p{margin:0}
 .site-footer .copyright p::before{content:"\00A9  Amara Beauty Lounge. "}
